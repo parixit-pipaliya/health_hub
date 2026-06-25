@@ -17,6 +17,7 @@ import { Route as SchemesRouteImport } from './routes/schemes'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as LanguageRouteImport } from './routes/language'
+import { Route as HospitalsRouteImport } from './routes/hospitals'
 import { Route as HomeRouteImport } from './routes/home'
 import { Route as ChatRouteImport } from './routes/chat'
 import { Route as CampsRouteImport } from './routes/camps'
@@ -62,6 +63,11 @@ const LanguageRoute = LanguageRouteImport.update({
   path: '/language',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HospitalsRoute = HospitalsRouteImport.update({
+  id: '/hospitals',
+  path: '/hospitals',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HomeRoute = HomeRouteImport.update({
   id: '/home',
   path: '/home',
@@ -88,6 +94,7 @@ export interface FileRoutesByFullPath {
   '/camps': typeof CampsRoute
   '/chat': typeof ChatRoute
   '/home': typeof HomeRoute
+  '/hospitals': typeof HospitalsRoute
   '/language': typeof LanguageRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
@@ -102,6 +109,7 @@ export interface FileRoutesByTo {
   '/camps': typeof CampsRoute
   '/chat': typeof ChatRoute
   '/home': typeof HomeRoute
+  '/hospitals': typeof HospitalsRoute
   '/language': typeof LanguageRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
@@ -117,6 +125,7 @@ export interface FileRoutesById {
   '/camps': typeof CampsRoute
   '/chat': typeof ChatRoute
   '/home': typeof HomeRoute
+  '/hospitals': typeof HospitalsRoute
   '/language': typeof LanguageRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
@@ -133,6 +142,7 @@ export interface FileRouteTypes {
     | '/camps'
     | '/chat'
     | '/home'
+    | '/hospitals'
     | '/language'
     | '/login'
     | '/register'
@@ -147,6 +157,7 @@ export interface FileRouteTypes {
     | '/camps'
     | '/chat'
     | '/home'
+    | '/hospitals'
     | '/language'
     | '/login'
     | '/register'
@@ -161,6 +172,7 @@ export interface FileRouteTypes {
     | '/camps'
     | '/chat'
     | '/home'
+    | '/hospitals'
     | '/language'
     | '/login'
     | '/register'
@@ -176,6 +188,7 @@ export interface RootRouteChildren {
   CampsRoute: typeof CampsRoute
   ChatRoute: typeof ChatRoute
   HomeRoute: typeof HomeRoute
+  HospitalsRoute: typeof HospitalsRoute
   LanguageRoute: typeof LanguageRoute
   LoginRoute: typeof LoginRoute
   RegisterRoute: typeof RegisterRoute
@@ -244,6 +257,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LanguageRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/hospitals': {
+      id: '/hospitals'
+      path: '/hospitals'
+      fullPath: '/hospitals'
+      preLoaderRoute: typeof HospitalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/home': {
       id: '/home'
       path: '/home'
@@ -280,6 +300,7 @@ const rootRouteChildren: RootRouteChildren = {
   CampsRoute: CampsRoute,
   ChatRoute: ChatRoute,
   HomeRoute: HomeRoute,
+  HospitalsRoute: HospitalsRoute,
   LanguageRoute: LanguageRoute,
   LoginRoute: LoginRoute,
   RegisterRoute: RegisterRoute,

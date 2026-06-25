@@ -11,6 +11,8 @@ import {
   Thermometer,
   ScanLine,
   ClipboardList,
+  Hospital,
+  Landmark,
 } from "lucide-react";
 import { toast } from "sonner";
 
