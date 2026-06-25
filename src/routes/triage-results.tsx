@@ -60,6 +60,41 @@ const DONT_LIST = [
   "Do not ignore worsening symptoms",
 ];
 
+const PRIVATE_HOSPITALS = [
+  {
+    name: "Apollo Hospitals",
+    specialty: "Multi-Specialty · 24x7 Emergency",
+    distance: "2.1 km away",
+    rating: 4.8,
+    address: "Bannerghatta Road, Bangalore",
+    phone: "+91 80 4030 4050",
+  },
+  {
+    name: "Fortis Healthcare",
+    specialty: "Cardiac & Orthopedic Care",
+    distance: "3.4 km away",
+    rating: 4.7,
+    address: "Cunningham Road, Bangalore",
+    phone: "+91 80 4195 4444",
+  },
+  {
+    name: "Manipal Hospital",
+    specialty: "Oncology & Critical Care",
+    distance: "5.2 km away",
+    rating: 4.6,
+    address: "Old Airport Road, Bangalore",
+    phone: "+91 80 2502 4444",
+  },
+  {
+    name: "Narayana Health",
+    specialty: "Affordable Multi-Specialty",
+    distance: "6.8 km away",
+    rating: 4.5,
+    address: "Hosur Road, Bangalore",
+    phone: "+91 80 7123 4567",
+  },
+];
+
 function TriageResultsPage() {
   const navigate = useNavigate();
   const [showPrivateHospitals, setShowPrivateHospitals] = useState(false);
