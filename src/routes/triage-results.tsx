@@ -13,6 +13,10 @@ import {
   ClipboardList,
   Hospital,
   Landmark,
+  Star,
+  MapPin,
+  Phone,
+  Navigation,
 } from "lucide-react";
 import { toast } from "sonner";
 
