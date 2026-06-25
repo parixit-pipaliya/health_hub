@@ -13,6 +13,10 @@ import {
   ClipboardList,
   Hospital,
   Landmark,
+  Star,
+  MapPin,
+  Phone,
+  Navigation,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -56,8 +60,44 @@ const DONT_LIST = [
   "Do not ignore worsening symptoms",
 ];
 
+const PRIVATE_HOSPITALS = [
+  {
+    name: "Apollo Hospitals",
+    specialty: "Multi-Specialty · 24x7 Emergency",
+    distance: "2.1 km away",
+    rating: 4.8,
+    address: "Bannerghatta Road, Bangalore",
+    phone: "+91 80 4030 4050",
+  },
+  {
+    name: "Fortis Healthcare",
+    specialty: "Cardiac & Orthopedic Care",
+    distance: "3.4 km away",
+    rating: 4.7,
+    address: "Cunningham Road, Bangalore",
+    phone: "+91 80 4195 4444",
+  },
+  {
+    name: "Manipal Hospital",
+    specialty: "Oncology & Critical Care",
+    distance: "5.2 km away",
+    rating: 4.6,
+    address: "Old Airport Road, Bangalore",
+    phone: "+91 80 2502 4444",
+  },
+  {
+    name: "Narayana Health",
+    specialty: "Affordable Multi-Specialty",
+    distance: "6.8 km away",
+    rating: 4.5,
+    address: "Hosur Road, Bangalore",
+    phone: "+91 80 7123 4567",
+  },
+];
+
 function TriageResultsPage() {
   const navigate = useNavigate();
+  const [showPrivateHospitals, setShowPrivateHospitals] = useState(false);
   const risk = RISK;
   const cfg = RISK_CONFIG[risk];
 
@@ -261,7 +301,7 @@ function TriageResultsPage() {
 
             <button
               type="button"
-              onClick={() => navigate({ to: "/hospitals" })}
+              onClick={() => setShowPrivateHospitals((s) => !s)}
               className="flex items-center gap-4 rounded-2xl border-2 border-border bg-card p-4 text-left transition active:scale-[0.98] active:bg-muted"
             >
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
@@ -273,7 +313,68 @@ function TriageResultsPage() {
               </div>
             </button>
           </div>
+
+          {showPrivateHospitals && (
+            <div className="mt-4 space-y-3">
+              <div className="flex items-center justify-between">
+                <p className="text-sm font-bold text-muted-foreground">Sorted by top rated</p>
+                <span className="text-xs font-semibold text-muted-foreground">Bangalore area</span>
+              </div>
+              {PRIVATE_HOSPITALS.map((h) => (
+                <HospitalCard key={h.name} hospital={h} />
+              ))}
+            </div>
+          )}
         </section>
+      </div>
+    </div>
+  );
+}
+function HospitalCard({ hospital }: { hospital: (typeof PRIVATE_HOSPITALS)[number] }) {
+  return (
+    <div className="rounded-2xl border-2 border-border bg-card p-4">
+      <div className="flex items-start gap-3">
+        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
+          <Hospital className="h-6 w-6" strokeWidth={2.25} />
+        </span>
+        <div className="min-w-0 flex-1">
+          <h3 className="text-base font-extrabold leading-snug text-foreground">{hospital.name}</h3>
+          <p className="text-xs font-semibold text-muted-foreground">{hospital.specialty}</p>
+        </div>
+        <span className="flex shrink-0 items-center gap-1 rounded-lg bg-success/10 px-2 py-1 text-xs font-black text-success">
+          <Star className="h-3.5 w-3.5 fill-current" />
+          {hospital.rating}
+        </span>
+      </div>
+
+      <div className="mt-3 space-y-1.5">
+        <p className="flex items-center gap-2 text-sm text-muted-foreground">
+          <MapPin className="h-4 w-4 text-primary" />
+          {hospital.address} · {hospital.distance}
+        </p>
+        <p className="flex items-center gap-2 text-sm text-muted-foreground">
+          <Phone className="h-4 w-4 text-primary" />
+          {hospital.phone}
+        </p>
+      </div>
+
+      <div className="mt-4 grid grid-cols-2 gap-2">
+        <button
+          type="button"
+          onClick={() => toast.success("Opening directions", { description: hospital.name })}
+          className="flex items-center justify-center gap-2 rounded-xl bg-primary py-3 text-sm font-bold text-primary-foreground shadow active:scale-[0.99]"
+        >
+          <Navigation className="h-4 w-4" />
+          Directions
+        </button>
+        <button
+          type="button"
+          onClick={() => toast.success("Calling hospital", { description: hospital.phone })}
+          className="flex items-center justify-center gap-2 rounded-xl border-2 border-border bg-card py-3 text-sm font-bold text-foreground active:bg-muted"
+        >
+          <Phone className="h-4 w-4" />
+          Call Now
+        </button>
       </div>
     </div>
   );
