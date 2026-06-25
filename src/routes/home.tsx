@@ -33,8 +33,8 @@ function HomePage() {
   };
 
   const tiles = [
-    { label: "Find Hospital", icon: Hospital, tone: "primary" as const },
-    { label: "Pharmacies", icon: Pill, tone: "secondary" as const },
+    { label: "Find Hospital", icon: Hospital, tone: "primary" as const, to: "/hospitals" as const },
+    { label: "Pharmacies", icon: Pill, tone: "secondary" as const, to: "/pharmacies" as const },
     { label: "Govt Schemes", icon: FileText, tone: "primary" as const, to: "/schemes" as const },
     { label: "My Records", icon: FolderHeart, tone: "secondary" as const },
   ];

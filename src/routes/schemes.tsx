@@ -37,7 +37,7 @@ const SCHEMES = [
 ];
 
 function SchemesPage() {
-  const [scanned, setScanned] = useState(false);
+  const [scanned, setScanned] = useState(true);
   const fileRef = useRef<HTMLInputElement>(null);
 
   const runScan = () => {
