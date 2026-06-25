@@ -240,6 +240,40 @@ function TriageResultsPage() {
           for formal, in-person diagnostic evaluation or clinical treatment from a
           certified healthcare professional.
         </p>
+
+        {/* 7. CARE NAVIGATION ACTIONS */}
+        <section className="mt-7">
+          <h3 className="text-lg font-black text-foreground">Find Care Near You</h3>
+          <div className="mt-3 grid grid-cols-1 gap-3">
+            <button
+              type="button"
+              onClick={() => navigate({ to: "/camps" })}
+              className="flex items-center gap-4 rounded-2xl border-2 border-border bg-card p-4 text-left transition active:scale-[0.98] active:bg-muted"
+            >
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-secondary/15 text-secondary">
+                <Landmark className="h-6 w-6" strokeWidth={2.25} />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-base font-extrabold text-foreground">Government Hospitals &amp; Camps</p>
+                <p className="text-xs font-semibold text-muted-foreground">Check availability and free health camps</p>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => navigate({ to: "/hospitals" })}
+              className="flex items-center gap-4 rounded-2xl border-2 border-border bg-card p-4 text-left transition active:scale-[0.98] active:bg-muted"
+            >
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
+                <Hospital className="h-6 w-6" strokeWidth={2.25} />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-base font-extrabold text-foreground">Best Private Hospitals</p>
+                <p className="text-xs font-semibold text-muted-foreground">Top-rated private care options nearby</p>
+              </div>
+            </button>
+          </div>
+        </section>
       </div>
     </div>
   );
