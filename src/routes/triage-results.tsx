@@ -266,7 +266,7 @@ function TriageResultsPage() {
 
             <button
               type="button"
-              onClick={() => navigate({ to: "/hospitals" })}
+              onClick={() => setShowPrivateHospitals((s) => !s)}
               className="flex items-center gap-4 rounded-2xl border-2 border-border bg-card p-4 text-left transition active:scale-[0.98] active:bg-muted"
             >
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
@@ -278,6 +278,18 @@ function TriageResultsPage() {
               </div>
             </button>
           </div>
+
+          {showPrivateHospitals && (
+            <div className="mt-4 space-y-3">
+              <div className="flex items-center justify-between">
+                <p className="text-sm font-bold text-muted-foreground">Sorted by top rated</p>
+                <span className="text-xs font-semibold text-muted-foreground">Bangalore area</span>
+              </div>
+              {PRIVATE_HOSPITALS.map((h) => (
+                <HospitalCard key={h.name} hospital={h} />
+              ))}
+            </div>
+          )}
         </section>
       </div>
     </div>
