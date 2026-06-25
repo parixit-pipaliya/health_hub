@@ -15,6 +15,7 @@ import { Route as TriageResultsRouteImport } from './routes/triage-results'
 import { Route as SymptomsRouteImport } from './routes/symptoms'
 import { Route as SchemesRouteImport } from './routes/schemes'
 import { Route as RegisterRouteImport } from './routes/register'
+import { Route as RecordsRouteImport } from './routes/records'
 import { Route as PharmaciesRouteImport } from './routes/pharmacies'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as LanguageRouteImport } from './routes/language'
@@ -52,6 +53,11 @@ const SchemesRoute = SchemesRouteImport.update({
 const RegisterRoute = RegisterRouteImport.update({
   id: '/register',
   path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecordsRoute = RecordsRouteImport.update({
+  id: '/records',
+  path: '/records',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PharmaciesRoute = PharmaciesRouteImport.update({
@@ -104,6 +110,7 @@ export interface FileRoutesByFullPath {
   '/language': typeof LanguageRoute
   '/login': typeof LoginRoute
   '/pharmacies': typeof PharmaciesRoute
+  '/records': typeof RecordsRoute
   '/register': typeof RegisterRoute
   '/schemes': typeof SchemesRoute
   '/symptoms': typeof SymptomsRoute
@@ -120,6 +127,7 @@ export interface FileRoutesByTo {
   '/language': typeof LanguageRoute
   '/login': typeof LoginRoute
   '/pharmacies': typeof PharmaciesRoute
+  '/records': typeof RecordsRoute
   '/register': typeof RegisterRoute
   '/schemes': typeof SchemesRoute
   '/symptoms': typeof SymptomsRoute
@@ -137,6 +145,7 @@ export interface FileRoutesById {
   '/language': typeof LanguageRoute
   '/login': typeof LoginRoute
   '/pharmacies': typeof PharmaciesRoute
+  '/records': typeof RecordsRoute
   '/register': typeof RegisterRoute
   '/schemes': typeof SchemesRoute
   '/symptoms': typeof SymptomsRoute
@@ -155,6 +164,7 @@ export interface FileRouteTypes {
     | '/language'
     | '/login'
     | '/pharmacies'
+    | '/records'
     | '/register'
     | '/schemes'
     | '/symptoms'
@@ -171,6 +181,7 @@ export interface FileRouteTypes {
     | '/language'
     | '/login'
     | '/pharmacies'
+    | '/records'
     | '/register'
     | '/schemes'
     | '/symptoms'
@@ -187,6 +198,7 @@ export interface FileRouteTypes {
     | '/language'
     | '/login'
     | '/pharmacies'
+    | '/records'
     | '/register'
     | '/schemes'
     | '/symptoms'
@@ -204,6 +216,7 @@ export interface RootRouteChildren {
   LanguageRoute: typeof LanguageRoute
   LoginRoute: typeof LoginRoute
   PharmaciesRoute: typeof PharmaciesRoute
+  RecordsRoute: typeof RecordsRoute
   RegisterRoute: typeof RegisterRoute
   SchemesRoute: typeof SchemesRoute
   SymptomsRoute: typeof SymptomsRoute
@@ -254,6 +267,13 @@ declare module '@tanstack/react-router' {
       path: '/register'
       fullPath: '/register'
       preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/records': {
+      id: '/records'
+      path: '/records'
+      fullPath: '/records'
+      preLoaderRoute: typeof RecordsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pharmacies': {
@@ -324,6 +344,7 @@ const rootRouteChildren: RootRouteChildren = {
   LanguageRoute: LanguageRoute,
   LoginRoute: LoginRoute,
   PharmaciesRoute: PharmaciesRoute,
+  RecordsRoute: RecordsRoute,
   RegisterRoute: RegisterRoute,
   SchemesRoute: SchemesRoute,
   SymptomsRoute: SymptomsRoute,
