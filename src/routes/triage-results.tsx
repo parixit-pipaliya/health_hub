@@ -58,6 +58,7 @@ const DONT_LIST = [
 
 function TriageResultsPage() {
   const navigate = useNavigate();
+  const [showPrivateHospitals, setShowPrivateHospitals] = useState(false);
   const risk = RISK;
   const cfg = RISK_CONFIG[risk];
 
