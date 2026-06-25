@@ -11,7 +11,7 @@ export function SosButton() {
         })
       }
       aria-label="Emergency SOS"
-      className="fixed bottom-24 right-5 z-40 grid h-16 w-16 place-items-center rounded-full bg-destructive text-destructive-foreground shadow-[0_10px_30px_-5px_rgba(239,68,68,0.6)] ring-4 ring-destructive/20 transition active:scale-95"
+      className="fixed bottom-24 left-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-destructive text-destructive-foreground shadow-[0_10px_30px_-5px_rgba(239,68,68,0.6)] ring-4 ring-destructive/20 transition active:scale-95"
     >
       <span className="absolute inset-0 animate-ping rounded-full bg-destructive/40" />
       <span className="relative flex flex-col items-center leading-none">

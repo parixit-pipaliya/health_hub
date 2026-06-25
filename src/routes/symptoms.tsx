@@ -146,7 +146,7 @@ function SymptomsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-muted/40 pb-28">
+    <div className="min-h-dvh bg-muted/40 pb-28">
       {/* Header */}
       <header className="sticky top-0 z-20 bg-primary px-4 pb-5 pt-[calc(env(safe-area-inset-top)+0.75rem)] text-primary-foreground shadow-md">
         <button
